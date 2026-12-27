@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+  --color-panel: #11161d;
+  --color-panel-2: #161c24;
+  --color-line: #232c38;
+  --color-muted: #7d8a99;
+  --color-accent: #e0a526;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #0d1117;
+  color: #d6dde6;
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #2b3542; border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #26303c;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e0a526;
+  border: 2px solid #0d1117;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 4px rgba(224, 165, 38, 0.18);
+}
+
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.fade-in { animation: fadeIn 220ms ease-out both; }
+.slide-up { animation: slideUp 260ms cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+
+.btn {
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 80ms ease;
+}
+.btn:active { transform: translateY(1px); }
+
+.led { box-shadow: 0 0 6px currentColor; }
+
+.scanline {
+  background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 100% 3px;
+}
